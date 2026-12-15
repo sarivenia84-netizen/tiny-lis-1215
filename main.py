@@ -1,14 +1,9 @@
 from bisect import*
-from os import getenv
-from pathlib import Path
-
-f=lambda v,d:next(Path(getenv(v,d)).iterdir())
-p=f("MAKEFUN_INPUT_DIR","/input");a=iter(map(int,p.read_text().split()));r=[]
+import os
+d=os.environ.get("MAKEFUN_INPUT_DIR","/input");p=os.listdir(d)[0];a=iter(map(int,open(d+'/'+p).read().split()));r=[]
 for _ in range(next(a)):
  n=next(a);t=[]
  for _ in range(n):
-  x=next(a);i=bisect_left(t,x)
-  if i==len(t):t+=[x]
-  else:t[i]=x
+  x=next(a);i=bisect_left(t,x);t[i:i+1]=[x]
  r+=str(len(t)),
-(Path(getenv("MAKEFUN_OUTPUT_DIR","/output"))/p.name).write_text("\n".join(r)+"\n")
+open(os.environ.get("MAKEFUN_OUTPUT_DIR","/output")+'/'+p[:p.rfind('.')]+'.out','w').write('\n'.join(r))
